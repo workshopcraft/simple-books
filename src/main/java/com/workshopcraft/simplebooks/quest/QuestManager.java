@@ -9,7 +9,6 @@ import com.workshopcraft.simplebooks.SimpleBooksConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -232,7 +231,7 @@ public final class QuestManager {
         var root = Commands.literal("sbquests")
                 .requires(
                         //? if >=26.1 {
-                        Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)
+                        Commands.hasPermission(/*? if >=26.4 {*//*net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS*//*?} else {*/Commands.LEVEL_GAMEMASTERS/*?}*/)
                         //?} else {
                         /*s -> s.hasPermission(2)
                         *///?}
@@ -240,7 +239,7 @@ public final class QuestManager {
                 .then(Commands.literal("validate")
                         .executes(c -> validate(c, null))
                         .then(Commands.argument("book", StringArgumentType.greedyString())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(defs.books().keySet(), b))
+                                .suggests(com.workshopcraft.simplebooks.Suggest.server(() -> defs.books().keySet()))
                                 .executes(c -> validate(c, StringArgumentType.getString(c, "book")))));
         QuestCommands.addAdmin(root);
         d.register(root);

@@ -45,7 +45,7 @@ public record PageTurn(int hand, BlockPos pos, int spread) implements CustomPack
     }
 
     public void handle(ServerPlayer player) {
-        int s = Mth.clamp(spread, 0, 9999);
+        int s = Math.max(0, Math.min(spread, 9999));
         if (hand == 0 || hand == 1) {
             ItemStack stack = player.getItemInHand(hand == 0 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
             if (stack.is(SimpleBooksContent.GUIDE)) GuideItem.setSpread(stack, s);

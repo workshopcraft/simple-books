@@ -2,7 +2,7 @@
 
 Guide books for Minecraft mods, written as JSON. Each mod ships its own pages; Simple Books draws them as a double-page parchment spread with real item icons and names, numbered steps joined by ink arrows, pictures and clickable links.
 
-Minecraft 1.20.1 (Forge, Fabric), 1.21.1, 26.1.2, 26.2 and 26.3 (NeoForge, Fabric). Fabric needs Fabric API. Client side rendering; the guide item is registered on both sides. See [Versions](#versions) for what differs between them.
+Minecraft 1.20.1 (Forge, Fabric), 1.21.1, 26.1.2, 26.2, 26.3 and 26.4 (NeoForge, Fabric). Fabric needs Fabric API. Client side rendering; the guide item is registered on both sides. See [Versions](#versions) for what differs between them.
 
 Status: 1.1.0 (multi-version build, `simplebooks:guide` recipe type). 1.0.x was 26.1 only.
 
@@ -29,6 +29,7 @@ Give a book by command: `/give @p simplebooks:guide[simplebooks:book="morefood:c
 | 26.1.2 | NeoForge, Fabric | 25 | components |
 | 26.2 | NeoForge, Fabric | 25 | components |
 | 26.3 | NeoForge, Fabric | 25 | components |
+| 26.4 | NeoForge, Fabric | 25 | components |
 
 Book, page and template JSON, pictures, fonts and lang files are the same on every version, and so are their paths (`assets/<namespace>/simplebooks/...`). One resource pack or mod jar folder works everywhere; only `pack.mcmeta` and the data files below differ.
 

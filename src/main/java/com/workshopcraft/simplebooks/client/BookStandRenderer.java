@@ -163,7 +163,7 @@ public class BookStandRenderer implements BlockEntityRenderer<BookStandBlockEnti
         int max = (int) (TITLE_W / 0.6F);
         List<FormattedText> ls = font.getSplitter().splitLines(c, max, style);
         StringBuilder rest = new StringBuilder();
-        for (int i = 1; i < ls.size(); i++) rest.append(i > 1 ? " " : "").append(ls.get(i).getString());
+        for (int i = 1; i < ls.size(); i++) rest.append(i > 1 ? " " : "").append(ls.get(i).getString(/*? if >=26.4 {*//*Integer.MAX_VALUE*//*?}*/));
         String second = font.plainSubstrByWidth(rest.toString(), max - font.width("...")).stripTrailing() + "...";
         return new Title(List.of(Language.getInstance().getVisualOrder(ls.get(0)),
                 Component.literal(second).withStyle(style).getVisualOrderText()), 0.6F);

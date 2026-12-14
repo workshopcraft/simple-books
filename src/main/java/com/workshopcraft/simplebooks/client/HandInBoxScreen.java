@@ -88,7 +88,13 @@ public class HandInBoxScreen extends Screen {
         scroll = Math.max(0, Math.min(scroll, HEAD + content() + PAD - h));
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gg) {
+        super.extractRenderState(gg);
+        draw(new Gfx(gg), gg.mouseX(), gg.mouseY());
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gg, int mouseX, int mouseY, float a) {
         super.extractRenderState(gg, mouseX, mouseY, a);
@@ -185,7 +191,7 @@ public class HandInBoxScreen extends Screen {
                     target = r.quest();
                     SimpleBooks.toServerAction.accept(new QuestActionPacket("box_target", target, "", 0, pos));
                 }
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK/*? if <26.4 {*/, 1.0F/*?}*/));
                 return true;
             }
             y += r.height();

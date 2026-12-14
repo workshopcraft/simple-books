@@ -368,7 +368,11 @@ public class QuestEditScreen extends Screen {
             int wy = base - scroll;
             w.setY(wy);
             boolean show = wy >= viewTop && wy + w.getHeight() <= viewBottom;
+            //? if >=26.4 {
+            /*w.setVisible(show);*/
+            //?} else {
             w.visible = show;
+            //?}
             w.active = show;
         }
     }
@@ -502,7 +506,13 @@ public class QuestEditScreen extends Screen {
         if (!live.isEmpty()) g.text(font, Component.literal(live), left, height - 44, 0xFFFF5555, false);
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gg) {
+        super.extractRenderState(gg);
+        chrome(new Gfx(gg));
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gg, int mouseX, int mouseY, float a) {
         super.extractRenderState(gg, mouseX, mouseY, a);

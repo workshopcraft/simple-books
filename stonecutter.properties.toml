@@ -48,3 +48,13 @@ deps.fabric_api = "0.165.0+26.3"
 [neoforge."26.3"]
 mod.mc_compat = "[26.3,26.4)"
 deps.neo_loader = "26.3.0.101"
+
+[fabric."26.4"]
+loomx.loom_version = "1.19.7"
+mod.mc_compat = ">=26.4 <26.5"
+deps.fabric_api = "0.169.3+26.4"
+deps.fabric_loader = "0.20.1"
+
+[neoforge."26.4"]
+mod.mc_compat = "[26.4,26.5)"
+deps.neo_loader = "26.4.0.2-beta"

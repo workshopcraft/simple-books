@@ -7,7 +7,6 @@ import com.workshopcraft.simplebooks.quest.QuestMc;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -176,21 +175,21 @@ public final class Unlocks {
                 .then(Commands.literal("unlocks")
                         .requires(
                                 //? if >=26.1 {
-                                Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)
+                                Commands.hasPermission(/*? if >=26.4 {*//*net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS*//*?} else {*/Commands.LEVEL_GAMEMASTERS/*?}*/)
                                 //?} else {
                                 /*s -> s.hasPermission(2)
                                 *///?}
                         )
                         .then(Commands.argument("player", StringArgumentType.word())
-                                .suggests((c, b) -> SharedSuggestionProvider.suggest(c.getSource().getOnlinePlayerNames(), b))
+                                .suggests(Suggest.players())
                                 .then(Commands.literal("list").executes(c -> run(c, "list", null)))
                                 .then(Commands.literal("reset").executes(c -> run(c, "reset", null)))
                                 .then(Commands.literal("grant").then(Commands.argument("target", StringArgumentType.greedyString())
-                                        .suggests((c, b) -> {
+                                        .suggests(Suggest.server(() -> {
                                             List<String> ids = new ArrayList<>();
                                             for (UnlockCondition x : watch) ids.add(x.key());
-                                            return SharedSuggestionProvider.suggest(ids, b);
-                                        })
+                                            return ids;
+                                        }))
                                         .executes(c -> run(c, "grant", StringArgumentType.getString(c, "target")))))));
         d.register(root);
     }

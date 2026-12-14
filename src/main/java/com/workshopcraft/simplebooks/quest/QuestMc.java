@@ -129,7 +129,7 @@ public final class QuestMc {
 
     public static boolean op(ServerPlayer p) {
         //? if >=26.1 {
-        return net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS).test(p.createCommandSourceStack());
+        return net.minecraft.commands.Commands.hasPermission(/*? if >=26.4 {*//*net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS*//*?} else {*/net.minecraft.commands.Commands.LEVEL_GAMEMASTERS/*?}*/).test(p.createCommandSourceStack());
         //?} else {
         /*return p.hasPermissions(2);
         *///?}

@@ -46,6 +46,8 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(requiredJava.majorVersion)
 }
 
+
+
 tasks {
     processResources {
         val props = mapOf(
@@ -68,6 +70,47 @@ tasks {
         if (!modern) exclude("pack.mcmeta", "simplebooks.accesswidener", "META-INF/accesstransformer.cfg", "assets/simplebooks/items/**")
         if (sc.current.parsed < "1.21") exclude("data/simplebooks/recipe/**", "data/simplebooks/loot_table/**")
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+        if (sc.current.parsed >= "26.4") {
+            val lootDir = destinationDir.resolve("data/simplebooks/loot_table")
+            doLast {
+        // 26.4 loot tables take one "condition" and one "modifier" (keyed by "type") instead of "conditions" and "functions" lists
+        @Suppress("UNCHECKED_CAST")
+        fun lootTablesTo264(dir: File) {
+            fun single(list: Any?, key: String, where: File): Map<String, Any?> {
+                val l = list as List<Map<String, Any?>>
+                require(l.size == 1) { "26.4 loot rewrite expects one $key in $where" }
+                val m = LinkedHashMap<String, Any?>()
+                m["type"] = l[0][key]
+                l[0].forEach { (k, v) -> if (k != key) m[k] = v }
+                return m
+            }
+            fun convert(node: MutableMap<String, Any?>, f: File) {
+                node.remove("conditions")?.let { node["condition"] = single(it, "condition", f) }
+                node.remove("functions")?.let { node["modifier"] = single(it, "function", f) }
+            }
+            dir.walkTopDown().filter { it.isFile && it.extension == "json" }.forEach { f ->
+                val root = groovy.json.JsonSlurper().parse(f) as MutableMap<String, Any?>
+                convert(root, f)
+                for (pool in root["pools"] as List<MutableMap<String, Any?>>) {
+                    convert(pool, f)
+                    for (entry in pool["entries"] as List<MutableMap<String, Any?>>) convert(entry, f)
+                }
+                f.writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(root)))
+            }
+        }
+                lootTablesTo264(lootDir)
+                // 26.4 resource packs are format 104
+                destinationDir.resolve("pack.mcmeta").writeText("""{
+    "pack": {
+        "description": "Simple Books",
+        "min_format": 104,
+        "max_format": 129
+    }
+}
+""")
+            }
+        }
     }
 
     withType<Jar> {

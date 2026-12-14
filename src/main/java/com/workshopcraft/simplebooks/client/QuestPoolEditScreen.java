@@ -181,7 +181,12 @@ public class QuestPoolEditScreen extends Screen {
         return null;
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gg) {
+        super.extractRenderState(gg);
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gg, int mouseX, int mouseY, float a) {
         super.extractRenderState(gg, mouseX, mouseY, a);

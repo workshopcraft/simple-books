@@ -12,7 +12,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -35,7 +34,7 @@ public final class SimpleBooksClient {
 
     /** /simplebooks open|validate|list, built for any client command source type. */
     public static <S> LiteralArgumentBuilder<S> command() {
-        SuggestionProvider<S> books = (ctx, b) -> SharedSuggestionProvider.suggest(BookRegistry.ids().stream().map(Identifier::toString), b);
+        SuggestionProvider<S> books = com.workshopcraft.simplebooks.Suggest.any(() -> BookRegistry.ids().stream().map(Identifier::toString).toList());
         return LiteralArgumentBuilder.<S>literal("simplebooks")
                 .then(LiteralArgumentBuilder.<S>literal("open")
                         .then(RequiredArgumentBuilder.<S, String>argument("book", StringArgumentType.greedyString()).suggests(books)

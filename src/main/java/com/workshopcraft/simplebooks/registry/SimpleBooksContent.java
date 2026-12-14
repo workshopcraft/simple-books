@@ -22,7 +22,11 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -57,12 +61,12 @@ public final class SimpleBooksContent {
     //?}
 
     public static void registerBlocks(BiConsumer<Identifier, Block> r) {
-        BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion();
+        BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(/*? if >=26.4 {*//*BlockSoundSets.WOOD*//*?} else {*/SoundType.WOOD/*?}*/).noOcclusion();
         //? if >=1.21.2
         props = props.setId(ResourceKey.create(Registries.BLOCK, SimpleBooks.id("book_stand")));
         STAND = new BookStandBlock(props);
         r.accept(SimpleBooks.id("book_stand"), STAND);
-        BlockBehaviour.Properties box = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.METAL);
+        BlockBehaviour.Properties box = BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(/*? if >=26.4 {*//*BlockSoundSets.METAL*//*?} else {*/SoundType.METAL/*?}*/);
         //? if >=1.21.2
         box = box.setId(ResourceKey.create(Registries.BLOCK, SimpleBooks.id("hand_in_box")));
         HAND_IN_BOX = new HandInBoxBlock(box);

@@ -19,7 +19,12 @@ import com.workshopcraft.simplebooks.registry.SimpleBooksContent;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+//? if >=26.4 {
+/*import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+*///?} else {
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+//?}
 import net.minecraft.server.packs.PackType;
 //? if >=26.1 {
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -30,6 +35,13 @@ import net.minecraft.resources.Identifier;
 *///?}
 
 public class SimpleBooksFabricClient implements ClientModInitializer {
+    //? if >=26.4 {
+    /*private static <T extends net.minecraft.world.level.block.entity.BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<net.minecraft.world.level.block.entity.BlockEntity, net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> be(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> p) {
+        @SuppressWarnings("unchecked")
+        var r = (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<net.minecraft.world.level.block.entity.BlockEntity, net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>) (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<?, ?>) p;
+        return r;
+    }
+    *///?}
     @Override
     public void onInitializeClient() {
         SimpleBooksClient.init();
@@ -91,8 +103,14 @@ public class SimpleBooksFabricClient implements ClientModInitializer {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> client.execute(UnlockClient::sendWatch));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> QuestClientStore.clear());
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> dispatcher.register(SimpleBooksClient.command()));
+        //? if >=26.4 {
+        /*// 26.4 renderers live in client registries, keyed by the block entity type id
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, SimpleBooks.id("book_stand"), be(BookStandRenderer::new));
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, SimpleBooks.id("hand_in_box"), be(HandInBoxRenderer::new));
+        *///?} else {
         BlockEntityRendererRegistry.register(SimpleBooksContent.STAND_ENTITY, BookStandRenderer::new);
         BlockEntityRendererRegistry.register(SimpleBooksContent.HAND_IN_BOX_ENTITY, HandInBoxRenderer::new);
+        //?}
     }
 
     //? if <26.1 {

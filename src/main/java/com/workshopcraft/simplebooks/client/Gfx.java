@@ -124,7 +124,7 @@ public final class Gfx {
     public void pageButton(boolean forward, boolean hover, int x, int y, int w, int h, int color) {
         //? if >=26.1 {
         Identifier sprite = SimpleBooks.mc("widget/page_" + (forward ? "forward" : "backward") + (hover ? "_highlighted" : ""));
-        g.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h, color);
+        g.blitSprite(/*? if >=26.4 {*//*net.minecraft.client.gui.GuiPipeline.TEXTURED*//*?} else {*/net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED/*?}*/, sprite, x, y, w, h, color);
         //?} else if >=1.20.2 {
         /*Identifier sprite = SimpleBooks.mc("widget/page_" + (forward ? "forward" : "backward") + (hover ? "_highlighted" : ""));
         tint(color);

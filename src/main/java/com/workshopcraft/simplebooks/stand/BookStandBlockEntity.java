@@ -95,7 +95,11 @@ public class BookStandBlockEntity extends BlockEntity {
 
     //? if >=1.20.5 {
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    //?}
         return saveCustomOnly(registries);
     }
     //?} else {

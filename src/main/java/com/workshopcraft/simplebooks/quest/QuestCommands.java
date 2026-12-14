@@ -16,7 +16,6 @@ import com.workshopcraft.simplebooks.quest.QuestWorld.Team;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -31,34 +30,29 @@ import java.util.UUID;
 public final class QuestCommands {
     private QuestCommands() {}
 
-    private static final SuggestionProvider<CommandSourceStack> QUESTS = (c, b) -> {
+    private static final SuggestionProvider<CommandSourceStack> QUESTS = com.workshopcraft.simplebooks.Suggest.server(() -> {
         List<String> ids = new ArrayList<>();
         for (Book bk : QuestManager.defs().books().values()) ids.addAll(bk.quests().keySet());
-        return SharedSuggestionProvider.suggest(ids, b);
-    };
-    private static final SuggestionProvider<CommandSourceStack> SCOPES = (c, b) -> {
+        return ids;
+    });
+    private static final SuggestionProvider<CommandSourceStack> SCOPES = com.workshopcraft.simplebooks.Suggest.server(() -> {
         List<String> ids = new ArrayList<>();
         for (Book bk : QuestManager.defs().books().values()) {
             ids.add(bk.id());
             ids.addAll(bk.chapters().keySet());
             ids.addAll(bk.quests().keySet());
         }
-        return SharedSuggestionProvider.suggest(ids, b);
-    };
-    private static final SuggestionProvider<CommandSourceStack> GROUPS =
-            (c, b) -> SharedSuggestionProvider.suggest(QuestEngine.groups(), b);
-    private static final SuggestionProvider<CommandSourceStack> POOLS =
-            (c, b) -> SharedSuggestionProvider.suggest(QuestEngine.poolIds(), b);
-    private static final SuggestionProvider<CommandSourceStack> BOOKS =
-            (c, b) -> SharedSuggestionProvider.suggest(QuestManager.defs().books().keySet(), b);
-    private static final SuggestionProvider<CommandSourceStack> PLAYERS =
-            (c, b) -> SharedSuggestionProvider.suggest(c.getSource().getOnlinePlayerNames(), b);
-    private static final SuggestionProvider<CommandSourceStack> TEAMS = (c, b) -> {
+        return ids;
+    });
+    private static final SuggestionProvider<CommandSourceStack> GROUPS = com.workshopcraft.simplebooks.Suggest.server(QuestEngine::groups);
+    private static final SuggestionProvider<CommandSourceStack> POOLS = com.workshopcraft.simplebooks.Suggest.server(QuestEngine::poolIds);
+    private static final SuggestionProvider<CommandSourceStack> BOOKS = com.workshopcraft.simplebooks.Suggest.server(() -> QuestManager.defs().books().keySet());
+    private static final SuggestionProvider<CommandSourceStack> PLAYERS = com.workshopcraft.simplebooks.Suggest.players();
+    private static final SuggestionProvider<CommandSourceStack> TEAMS = com.workshopcraft.simplebooks.Suggest.playersAnd(() -> {
         List<String> names = new ArrayList<>();
         for (Team t : QuestEngine.world().teams.values()) if (!t.name.isEmpty()) names.add(t.name);
-        names.addAll(c.getSource().getOnlinePlayerNames());
-        return SharedSuggestionProvider.suggest(names, b);
-    };
+        return names;
+    });
 
     public static void registerTeam(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("sbteam")

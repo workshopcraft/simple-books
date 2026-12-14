@@ -77,7 +77,13 @@ public class BookScreen extends Screen {
         oy = (height - Spread.H * scale) / 2;
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gg) {
+        super.extractRenderState(gg);
+        draw(new Gfx(gg), gg.mouseX(), gg.mouseY());
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor gg, int mouseX, int mouseY, float a) {
         super.extractRenderState(gg, mouseX, mouseY, a);
@@ -274,15 +280,15 @@ public class BookScreen extends Screen {
                 if (!h.contains(mx, my)) continue;
                 if ("edit_toggle".equals(h.target())) {
                     QuestEdit.toggle(bookId);
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK/*? if <26.4 {*/, 1.0F/*?}*/));
                     return true;
                 }
                 if (QuestEdit.press(h.target())) {
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK/*? if <26.4 {*/, 1.0F/*?}*/));
                     return true;
                 }
                 if (h.target() instanceof QuestSlots.Act a && QuestSlots.press(a)) {
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK/*? if <26.4 {*/, 1.0F/*?}*/));
                     return true;
                 }
                 if (h.target() instanceof Spread.Jump j) return j.spread() == spread || turn(j.spread(), true);
@@ -398,7 +404,7 @@ public class BookScreen extends Screen {
         }
         spread = to;
         if (stand != null) SimpleBooks.toServer.accept(new com.workshopcraft.simplebooks.PageTurn(-1, stand, spread));
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN/*? if <26.4 {*/, 1.0F/*?}*/));
         return true;
     }
 
