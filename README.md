@@ -200,7 +200,7 @@ A template places slots on the left and right page. Coordinates are page units: 
 - Variables resolve from the page's `style`, then the book's `style`, then the template, then library defaults; the full list is under [Styling](#5-styling).
 - A page field named `image`, ending in `_image`, or whose value ends in `.png` is checked as a texture, so templates can bind several pictures per spread.
 - `step_rows` can take `"below": "<slot>"` to start under whatever that slot drew (a need list of any length, a text or subtitle) plus `gap` (default 14), keeping the bottom of its box.
-- Built-in templates: `simplebooks:recipe` (the full recipe spread), `simplebooks:steps` (steps over both pages, for a recipe continued from the page before), `simplebooks:text` (title, text, optional steps), `simplebooks:index` (the contents spread). `tool` and `crop` are the same as `text` for now.
+- Built-in templates: `simplebooks:recipe` (the full recipe spread), `simplebooks:steps` (steps over both pages, for a recipe continued from the page before; when two or more steps all fit on the left page they are split evenly by height over both pages instead of leaving the right page blank, and a list that runs past the left page still fills the left page first), `simplebooks:text` (title, text, optional steps), `simplebooks:index` (the contents spread). `tool` and `crop` are the same as `text` for now.
 
 ### Flowing pages
 

@@ -1074,6 +1074,7 @@ public class Spread {
         JsonArray a = list.getAsJsonArray();
         int i = cursors.getOrDefault(bind, 0);
         float rowH = num(slot, "row_height", 92), yy = y, bottom = y + h;
+        int stop = balanceStop(slot, a, i, x, y, w, h, rowH);
         float prevBadge = -1;
         JsonObject prev = null;
         boolean placed = false;
@@ -1106,6 +1107,7 @@ public class Spread {
                 if (placed) break;
                 continue;
             }
+            if (placed && i >= stop) break;
             boolean numbered = isStep(kind) && flag(el, "number");
             draw = false;
             int saveNo = stepNo;
@@ -1140,6 +1142,69 @@ public class Spread {
         stepsEnd = yy;
         cursors.put(bind, i);
         return placed;
+    }
+
+    /**
+     * Steps template with "balance": when every step fits on the left page, split them evenly by height
+     * over both pages instead of leaving the right page blank. Returns the index to stop at, or MAX_VALUE.
+     */
+    private int balanceStop(JsonObject slot, JsonArray a, int start, float x, float y, float w, float h, float rowH) {
+        if (half != null || start != 0 || !slot.has("balance") || !slot.get("balance").getAsBoolean()) return Integer.MAX_VALUE;
+        JsonObject right = null;
+        String bind = slot.get("bind").getAsString();
+        for (var o : page.template().slots().entrySet()) {
+            JsonObject os = o.getValue();
+            if (o.getKey().startsWith("right.") && str(os, "type", "").equals("step_rows") && os.has("bind") && os.get("bind").getAsString().equals(bind)) right = os;
+        }
+        if (right == null) return Integer.MAX_VALUE;
+        List<Integer> idx = new ArrayList<>();
+        List<Float> hs = new ArrayList<>();
+        List<Float> gaps = new ArrayList<>();
+        boolean d = draw;
+        int saveNo = stepNo, hc = hits.size();
+        draw = false;
+        for (int k = 0; k < a.size(); k++) {
+            if (!a.get(k).isJsonObject()) { draw = d; return Integer.MAX_VALUE; }
+            JsonObject el = a.get(k).getAsJsonObject();
+            if (!UnlockClient.shown(el)) continue;
+            if (str(el, "kind", "text").equals("page_break")) { draw = d; stepNo = saveNo; return Integer.MAX_VALUE; }
+            float eh;
+            if (UnlockClient.greyed(el)) eh = Math.max(24, wrap(UnlockClient.hintOf(el), w - 24, 1).size() * 20) + 8;
+            else eh = element(el, str(el, "kind", "text"), x, y, w, rowH);
+            boolean apart = !idx.isEmpty() && el.has("join") && !el.get("join").getAsBoolean();
+            gaps.add(apart ? 16f : 0f);
+            idx.add(k);
+            hs.add(eh);
+            stepNo = saveNo;
+        }
+        draw = d;
+        stepNo = saveNo;
+        while (hits.size() > hc) hits.remove(hits.size() - 1);
+        int n = idx.size();
+        if (n < 2) return Integer.MAX_VALUE;
+        float total = 0;
+        for (int k = 0; k < n; k++) total += gaps.get(k) + hs.get(k);
+        if (total > h + 8) return Integer.MAX_VALUE;
+        float rh = right.getAsJsonArray("box").get(3).getAsFloat();
+        float ry = PT + right.getAsJsonArray("box").get(1).getAsFloat();
+        for (var o : page.template().slots().entrySet()) {
+            JsonObject os = o.getValue();
+            if (!o.getKey().startsWith("right.") || !str(os, "type", "").equals("link_list")) continue;
+            JsonElement lv = os.has("bind") ? bound(page.json(), os.get("bind").getAsString()) : null;
+            if (lv != null && lv.isJsonArray() && !lv.getAsJsonArray().isEmpty()) rh = Math.min(rh, PT + os.getAsJsonArray("box").get(1).getAsFloat() - 10 - ry);
+        }
+        int best = -1;
+        float bestDiff = Float.MAX_VALUE;
+        for (int k = 1; k < n; k++) {
+            float lh = 0;
+            for (int j = 0; j < k; j++) lh += gaps.get(j) + hs.get(j);
+            float rr = 0;
+            for (int j = k; j < n; j++) rr += (j == k ? 0 : gaps.get(j)) + hs.get(j);
+            if (lh > h + 8 || rr > rh + 8) continue;
+            float diff = Math.abs(lh - rr);
+            if (diff < bestDiff) { bestDiff = diff; best = k; }
+        }
+        return best < 0 ? Integer.MAX_VALUE : idx.get(best);
     }
 
     /** A step only gets an arrow from the one above when it uses what that step made. */
