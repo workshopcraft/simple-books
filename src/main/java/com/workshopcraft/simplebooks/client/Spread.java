@@ -221,6 +221,7 @@ public class Spread {
         if (!draw || g == null) return;
         g.push();
         g.translate(x, y);
+        g.snapToScreenPixels();
         g.scale(2 * fs(sc), 2 * fs(sc));
         g.text(font, s, 0, 0, col, false);
         g.pop();

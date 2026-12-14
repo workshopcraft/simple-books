@@ -47,6 +47,26 @@ public final class Gfx {
         *///?}
     }
 
+    /**
+     * Moves the current origin onto the nearest whole screen pixel, so thin glyph pixels such as a
+     * full stop are not dropped or doubled by nearest sampling when the book is scaled.
+     */
+    public void snapToScreenPixels() {
+        double gui = net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScale();
+        //? if >=26.1 {
+        org.joml.Matrix3x2fc m = g.pose();
+        float sx = m.m00(), kx = m.m10(), ky = m.m01(), sy = m.m11(), tx = m.m20(), ty = m.m21();
+        //?} else {
+        /*org.joml.Matrix4f m = g.pose().last().pose();
+        float sx = m.m00(), kx = m.m10(), ky = m.m01(), sy = m.m11(), tx = m.m30(), ty = m.m31();
+        *///?}
+        float px = tx * (float) gui, py = ty * (float) gui;
+        float dx = (Math.round(px) - px) / (float) gui, dy = (Math.round(py) - py) / (float) gui;
+        float det = sx * sy - kx * ky;
+        if (Math.abs(det) < 1e-6f) return;
+        translate((sy * dx - ky * dy) / det, (sx * dy - kx * dx) / det);
+    }
+
     public void scale(float x, float y) {
         //? if >=26.1 {
         g.pose().scale(x, y);
