@@ -1201,7 +1201,15 @@ public class Spread {
             default -> {
                 JsonObject st = style(str(el, "style", "note"));
                 float sc = num(st, "scale", 1);
-                yield para(Texts.of(str(el, "text", "")), x, y, w, sc, color(str(st, "color", "$soft")), 17, str(st, "align", "left")) + 12;
+                float th = 0;
+                if (el.has("title")) {
+                    List<FormattedCharSequence> tl = wrap(stepTitle(el), w, 1);
+                    for (int j = 0; j < tl.size(); j++) text(tl.get(j), x, y + j * 18, 1, color("$head"));
+                    th = tl.size() * 18 + 4;
+                }
+                String body = str(el, "text", "");
+                float bh = body.isEmpty() && th > 0 ? 0 : para(Texts.of(body), x, y + th, w, sc, color(str(st, "color", "$soft")), 17, str(st, "align", "left"));
+                yield th + bh + 12;
             }
         };
     }

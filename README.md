@@ -149,7 +149,7 @@ Step kinds (numbered). A brown ink arrow joins a step to the one above only when
 
 Any numbered step can take `"number": false` to drop its badge and leave the count alone, for a list of things rather than steps in order.
 
-Other blocks: `text` (`"text"`, `"style"`), `links` (`"header"`, `"columns"`, `"links": [{ "item", "label", "page" }]`), `image`, `arrow` (a down arrow), `page_break` (move on to the next page).
+Other blocks: `text` (`"text"`, `"style"`, and an optional `"title"` drawn above the text), `links` (`"header"`, `"columns"`, `"links": [{ "item", "label", "page" }]`), `image`, `arrow` (a down arrow), `page_break` (move on to the next page).
 
 Any step can have `title` (defaults to the output's name), `note`, `image` (a texture id such as `morefood:textures/simplebooks/cookbook/pot_on_stove.png`), `image_size` `[w, h]`, or `placeholder` text for a picture still to come. Pictures are cropped to fill their box and get a dark frame; `"frame": false` on the step or `image_box` slot leaves it off.
 
