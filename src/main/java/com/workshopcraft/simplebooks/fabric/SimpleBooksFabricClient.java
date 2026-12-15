@@ -42,6 +42,39 @@ public class SimpleBooksFabricClient implements ClientModInitializer {
         return r;
     }
     *///?}
+    //? if >=26.4 {
+    /*private static boolean mergeFailed;
+
+    private static void mergeClientCommands(net.minecraft.client.Minecraft mc) {
+        if (mergeFailed || mc.getConnection() == null) return;
+        Object box = mc.getConnection().commandSuggestions();
+        if (box == null) return;
+        try {
+            java.lang.reflect.Field f = box.getClass().getSuperclass().getDeclaredField("dispatcher");
+            f.setAccessible(true);
+            @SuppressWarnings("unchecked")
+            com.mojang.brigadier.tree.RootCommandNode<Object> root = ((com.mojang.brigadier.CommandDispatcher<Object>) f.get(box)).getRoot();
+            com.mojang.brigadier.tree.CommandNode<Object> target = root.getChild("simplebooks");
+            com.mojang.brigadier.tree.CommandNode<Object> client = cast(SimpleBooksClient.<Object>command().build());
+            if (target == null) {
+                root.addChild(client);
+                return;
+            }
+            for (com.mojang.brigadier.tree.CommandNode<Object> child : client.getChildren()) {
+                if (target.getChild(child.getName()) == null) target.addChild(child);
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            mergeFailed = true;
+            SimpleBooks.LOG.warn("Could not add client /simplebooks to the suggestion tree", e);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static com.mojang.brigadier.tree.CommandNode<Object> cast(com.mojang.brigadier.tree.CommandNode<?> n) {
+        return (com.mojang.brigadier.tree.CommandNode<Object>) n;
+    }
+    *///?}
+
     @Override
     public void onInitializeClient() {
         SimpleBooksClient.init();
@@ -103,6 +136,12 @@ public class SimpleBooksFabricClient implements ClientModInitializer {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> client.execute(UnlockClient::sendWatch));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> QuestClientStore.clear());
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> dispatcher.register(SimpleBooksClient.command()));
+        //? if >=26.4 {
+        /*// Fabric copies client commands into the suggestion tree, but when the server already has a
+        // /simplebooks node (unlocks) brigadier merges into it and Fabric then adds the client children
+        // to the discarded copy. Add the missing children to the real node instead.
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> mergeClientCommands(mc));
+        *///?}
         //? if >=26.4 {
         /*// 26.4 renderers live in client registries, keyed by the block entity type id
         Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, SimpleBooks.id("book_stand"), be(BookStandRenderer::new));
