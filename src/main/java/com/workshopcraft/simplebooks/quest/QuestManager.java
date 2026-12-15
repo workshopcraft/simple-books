@@ -238,7 +238,7 @@ public final class QuestManager {
                 )
                 .then(Commands.literal("validate")
                         .executes(c -> validate(c, null))
-                        .then(Commands.argument("book", StringArgumentType.greedyString())
+                        .then(Commands.argument("book", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.greedyString()*//*?} else {*/StringArgumentType.greedyString()/*?}*/)
                                 .suggests(com.workshopcraft.simplebooks.Suggest.server(() -> defs.books().keySet()))
                                 .executes(c -> validate(c, StringArgumentType.getString(c, "book")))));
         QuestCommands.addAdmin(root);

@@ -180,11 +180,11 @@ public final class Unlocks {
                                 /*s -> s.hasPermission(2)
                                 *///?}
                         )
-                        .then(Commands.argument("player", StringArgumentType.word())
+                        .then(Commands.argument("player", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
                                 .suggests(Suggest.players())
                                 .then(Commands.literal("list").executes(c -> run(c, "list", null)))
                                 .then(Commands.literal("reset").executes(c -> run(c, "reset", null)))
-                                .then(Commands.literal("grant").then(Commands.argument("target", StringArgumentType.greedyString())
+                                .then(Commands.literal("grant").then(Commands.argument("target", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.greedyString()*//*?} else {*/StringArgumentType.greedyString()/*?}*/)
                                         .suggests(Suggest.server(() -> {
                                             List<String> ids = new ArrayList<>();
                                             for (UnlockCondition x : watch) ids.add(x.key());

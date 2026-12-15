@@ -50,6 +50,14 @@ public final class Suggest {
     }
 
     public static <S> SuggestionProvider<S> any(Supplier<? extends Iterable<String>> ids) {
+        //? if >=26.4 {
+        /*// Wrapped as server-only: NeoForge sends AskServer for it when merging client commands,
+        // and the client then completes it locally from its own command tree.
+        @SuppressWarnings("unchecked")
+        SuggestionProvider<S> wrapped = (SuggestionProvider<S>) net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, c, b) -> suggest(ids.get(), b));
+        return wrapped;
+        *///?} else {
         return (c, b) -> suggest(ids.get(), b);
+        //?}
     }
 }

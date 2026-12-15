@@ -37,19 +37,19 @@ public final class SimpleBooksClient {
         SuggestionProvider<S> books = com.workshopcraft.simplebooks.Suggest.any(() -> BookRegistry.ids().stream().map(Identifier::toString).toList());
         return LiteralArgumentBuilder.<S>literal("simplebooks")
                 .then(LiteralArgumentBuilder.<S>literal("open")
-                        .then(RequiredArgumentBuilder.<S, String>argument("book", StringArgumentType.greedyString()).suggests(books)
+                        .then(RequiredArgumentBuilder.<S, String>argument("book", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.greedyString()*//*?} else {*/StringArgumentType.greedyString()/*?}*/).suggests(books)
                                 .executes(ctx -> open(StringArgumentType.getString(ctx, "book")))))
                 .then(LiteralArgumentBuilder.<S>literal("validate")
-                        .then(RequiredArgumentBuilder.<S, String>argument("book", StringArgumentType.greedyString()).suggests(books)
+                        .then(RequiredArgumentBuilder.<S, String>argument("book", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.greedyString()*//*?} else {*/StringArgumentType.greedyString()/*?}*/).suggests(books)
                                 .executes(ctx -> validate(StringArgumentType.getString(ctx, "book")))))
                 .then(LiteralArgumentBuilder.<S>literal("unlocks")
-                        .then(RequiredArgumentBuilder.<S, String>argument("player", StringArgumentType.word())
+                        .then(RequiredArgumentBuilder.<S, String>argument("player", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
                                 .then(LiteralArgumentBuilder.<S>literal("list").executes(ctx ->
                                         unlocks("list", StringArgumentType.getString(ctx, "player"), "")))
                                 .then(LiteralArgumentBuilder.<S>literal("reset").executes(ctx ->
                                         unlocks("reset", StringArgumentType.getString(ctx, "player"), "")))
                                 .then(LiteralArgumentBuilder.<S>literal("grant")
-                                        .then(RequiredArgumentBuilder.<S, String>argument("target", StringArgumentType.greedyString())
+                                        .then(RequiredArgumentBuilder.<S, String>argument("target", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.greedyString()*//*?} else {*/StringArgumentType.greedyString()/*?}*/)
                                                 .executes(ctx -> unlocks("grant", StringArgumentType.getString(ctx, "player"),
                                                         StringArgumentType.getString(ctx, "target")))))))
                 .then(LiteralArgumentBuilder.<S>literal("list").executes(ctx -> {

@@ -56,18 +56,18 @@ public final class QuestCommands {
 
     public static void registerTeam(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("sbteam")
-                .then(Commands.literal("create").then(Commands.argument("name", StringArgumentType.word())
+                .then(Commands.literal("create").then(Commands.argument("name", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
                         .executes(c -> reply(c, QuestEngine.create(player(c), StringArgumentType.getString(c, "name"))))))
-                .then(Commands.literal("invite").then(Commands.argument("player", StringArgumentType.word()).suggests(PLAYERS)
+                .then(Commands.literal("invite").then(Commands.argument("player", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(PLAYERS)
                         .executes(c -> reply(c, QuestEngine.invite(player(c), StringArgumentType.getString(c, "player"))))))
-                .then(Commands.literal("join").then(Commands.argument("name", StringArgumentType.word()).suggests(TEAMS)
+                .then(Commands.literal("join").then(Commands.argument("name", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(TEAMS)
                         .executes(c -> reply(c, QuestEngine.join(player(c), StringArgumentType.getString(c, "name"), false)))
                         .then(Commands.literal("confirm")
                                 .executes(c -> reply(c, QuestEngine.join(player(c), StringArgumentType.getString(c, "name"), true))))))
                 .then(Commands.literal("leave").executes(c -> reply(c, QuestEngine.leave(player(c)))))
-                .then(Commands.literal("kick").then(Commands.argument("player", StringArgumentType.word()).suggests(PLAYERS)
+                .then(Commands.literal("kick").then(Commands.argument("player", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(PLAYERS)
                         .executes(c -> reply(c, QuestEngine.kick(player(c), StringArgumentType.getString(c, "player"))))))
-                .then(Commands.literal("owner").then(Commands.argument("player", StringArgumentType.word()).suggests(PLAYERS)
+                .then(Commands.literal("owner").then(Commands.argument("player", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(PLAYERS)
                         .executes(c -> reply(c, QuestEngine.owner(player(c), StringArgumentType.getString(c, "player"))))))
                 .then(Commands.literal("list").executes(c -> {
                     List<String> l = QuestEngine.list();
@@ -82,37 +82,37 @@ public final class QuestCommands {
 
     /** The /sbquests subcommands beyond validate. */
     public static void addAdmin(LiteralArgumentBuilder<CommandSourceStack> root) {
-        root.then(Commands.literal("complete").then(Commands.argument("who", StringArgumentType.word()).suggests(TEAMS)
+        root.then(Commands.literal("complete").then(Commands.argument("who", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(TEAMS)
                         .then(Commands.argument("quest", IdentifierArgument.id()).suggests(QUESTS)
                                 .executes(c -> each(c, "Completed", (t, q) -> QuestEngine.adminComplete(t, q.id()))))))
-                .then(Commands.literal("uncomplete").then(Commands.argument("who", StringArgumentType.word()).suggests(TEAMS)
+                .then(Commands.literal("uncomplete").then(Commands.argument("who", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(TEAMS)
                         .then(Commands.argument("quest", IdentifierArgument.id()).suggests(QUESTS)
                                 .executes(c -> each(c, "Uncompleted", (t, q) -> QuestEngine.adminUncomplete(t, q.id()))))))
-                .then(Commands.literal("reset").then(Commands.argument("who", StringArgumentType.word()).suggests(TEAMS)
+                .then(Commands.literal("reset").then(Commands.argument("who", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(TEAMS)
                         .executes(c -> resetAll(c))
                         .then(Commands.argument("quest", IdentifierArgument.id()).suggests(SCOPES)
                                 .executes(c -> each(c, "Reset", (t, q) -> QuestEngine.adminReset(t, q.id()))))))
-                .then(Commands.literal("claims").then(Commands.literal("reset").then(Commands.argument("player", StringArgumentType.word()).suggests(PLAYERS)
+                .then(Commands.literal("claims").then(Commands.literal("reset").then(Commands.argument("player", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(PLAYERS)
                         .executes(c -> claims(c, null))
                         .then(Commands.argument("quest", IdentifierArgument.id()).suggests(QUESTS)
                                 .executes(c -> claims(c, IdentifierArgument.getId(c, "quest").toString()))))))
-                .then(Commands.literal("progress").then(Commands.argument("who", StringArgumentType.word()).suggests(TEAMS)
+                .then(Commands.literal("progress").then(Commands.argument("who", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(TEAMS)
                         .executes(QuestCommands::progress)
                         .then(Commands.argument("quest", IdentifierArgument.id()).suggests(QUESTS)
-                                .then(Commands.argument("task", StringArgumentType.word())
-                                        .then(Commands.argument("value", LongArgumentType.longArg(0))
+                                .then(Commands.argument("task", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
+                                        .then(Commands.argument("value", /*? if >=26.4 {*//*net.minecraft.commands.arguments.LongArgument.longArg(0)*//*?} else {*/LongArgumentType.longArg(0)/*?}*/)
                                                 .executes(QuestCommands::setProgress))))))
                 .then(Commands.literal("prune").executes(c -> {
                     int n = QuestEngine.prune();
                     ok(c, "Pruned " + n + " entries for quests that no longer exist");
                     return n;
                 }))
-                .then(Commands.literal("open").then(Commands.argument("player", StringArgumentType.word()).suggests(PLAYERS)
+                .then(Commands.literal("open").then(Commands.argument("player", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(PLAYERS)
                         .then(Commands.argument("book", IdentifierArgument.id()).suggests(BOOKS)
                                 .executes(c -> open(c, 0))
-                                .then(Commands.argument("spread", IntegerArgumentType.integer(0))
+                                .then(Commands.argument("spread", /*? if >=26.4 {*//*net.minecraft.commands.arguments.IntegerArgument.integer(0)*//*?} else {*/IntegerArgumentType.integer(0)/*?}*/)
                                         .executes(c -> open(c, IntegerArgumentType.getInteger(c, "spread")))))))
-                .then(Commands.literal("path").then(Commands.literal("reset").then(Commands.argument("who", StringArgumentType.word()).suggests(TEAMS)
+                .then(Commands.literal("path").then(Commands.literal("reset").then(Commands.argument("who", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(TEAMS)
                         .then(Commands.argument("group", IdentifierArgument.id()).suggests(GROUPS)
                                 .executes(c -> {
                                     Team t = team(c);
@@ -125,7 +125,7 @@ public final class QuestCommands {
                                     ok(c, "Reset the path " + g + " for " + label(t));
                                     return 1;
                                 })))))
-                .then(Commands.literal("pool").then(Commands.literal("reroll").then(Commands.argument("who", StringArgumentType.word()).suggests(TEAMS)
+                .then(Commands.literal("pool").then(Commands.literal("reroll").then(Commands.argument("who", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(TEAMS)
                         .then(Commands.argument("pool", IdentifierArgument.id()).suggests(POOLS)
                                 .executes(c -> {
                                     Team t = team(c);
@@ -139,8 +139,8 @@ public final class QuestCommands {
                                     return 1;
                                 })))))
                 .then(Commands.literal("team").then(Commands.literal("owner")
-                        .then(Commands.argument("who", StringArgumentType.word()).suggests(TEAMS)
-                                .then(Commands.argument("player", StringArgumentType.word()).suggests(PLAYERS)
+                        .then(Commands.argument("who", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(TEAMS)
+                                .then(Commands.argument("player", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).suggests(PLAYERS)
                                         .executes(c -> {
                                             Team t = team(c);
                                             if (t == null) return 0;
@@ -167,43 +167,43 @@ public final class QuestCommands {
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> dev() {
-        return Commands.literal("dev").requires(s -> SimpleBooks.dev)
-                .then(Commands.literal("join").then(Commands.argument("name", StringArgumentType.word())
+        return Commands.literal("dev").requires(/*? if >=26.4 {*//*new net.minecraft.server.permissions.PermissionProviderCheck<CommandSourceStack>(new net.minecraft.server.permissions.PermissionCheck() { public boolean check(net.minecraft.server.permissions.PermissionSet p) { return SimpleBooks.dev; } public com.mojang.serialization.MapCodec<? extends net.minecraft.server.permissions.PermissionCheck> codec() { return net.minecraft.server.permissions.PermissionCheck.AlwaysPass.MAP_CODEC; } })*//*?} else {*/s -> SimpleBooks.dev/*?}*/)
+                .then(Commands.literal("join").then(Commands.argument("name", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
                         .executes(c -> {
                             ok(c, QuestDevBots.join(c.getSource().getServer(), StringArgumentType.getString(c, "name")));
                             return 1;
                         })))
-                .then(Commands.literal("leave").then(Commands.argument("name", StringArgumentType.word())
+                .then(Commands.literal("leave").then(Commands.argument("name", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
                         .executes(c -> {
                             ok(c, QuestDevBots.leave(c.getSource().getServer(), StringArgumentType.getString(c, "name")));
                             return 1;
                         })))
-                .then(Commands.literal("got").then(Commands.argument("name", StringArgumentType.word())
-                        .then(Commands.argument("kind", StringArgumentType.word()).executes(c -> {
+                .then(Commands.literal("got").then(Commands.argument("name", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
+                        .then(Commands.argument("kind", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/).executes(c -> {
                             ServerPlayer p = c.getSource().getServer().getPlayerList().getPlayerByName(StringArgumentType.getString(c, "name"));
                             if (p == null) return 0;
                             List<String> l = QuestDevBots.received(p, StringArgumentType.getString(c, "kind"));
                             lines(c, l.isEmpty() ? List.of("nothing") : l.subList(Math.max(0, l.size() - 3), l.size()));
                             return l.size();
                         }))))
-                .then(Commands.literal("action").then(Commands.argument("name", StringArgumentType.word())
-                        .then(Commands.argument("action", StringArgumentType.word())
-                                .then(Commands.argument("quest", StringArgumentType.string())
-                                        .then(Commands.argument("task", StringArgumentType.string())
-                                                .then(Commands.argument("number", IntegerArgumentType.integer())
+                .then(Commands.literal("action").then(Commands.argument("name", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
+                        .then(Commands.argument("action", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
+                                .then(Commands.argument("quest", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.string()*//*?} else {*/StringArgumentType.string()/*?}*/)
+                                        .then(Commands.argument("task", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.string()*//*?} else {*/StringArgumentType.string()/*?}*/)
+                                                .then(Commands.argument("number", /*? if >=26.4 {*//*net.minecraft.commands.arguments.IntegerArgument.integer()*//*?} else {*/IntegerArgumentType.integer()/*?}*/)
                                                         .executes(c -> devAction(c, ""))
-                                                        .then(Commands.argument("text", StringArgumentType.greedyString())
+                                                        .then(Commands.argument("text", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.greedyString()*//*?} else {*/StringArgumentType.greedyString()/*?}*/)
                                                                 .executes(c -> devAction(c, StringArgumentType.getString(c, "text"))))))))))
-                .then(Commands.literal("use").then(Commands.argument("name", StringArgumentType.word())
+                .then(Commands.literal("use").then(Commands.argument("name", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c -> {
                             ServerPlayer p = c.getSource().getServer().getPlayerList().getPlayerByName(StringArgumentType.getString(c, "name"));
                             if (p == null) return 0;
                             com.workshopcraft.simplebooks.box.HandInBoxBlock.use(p, net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"));
                             return 1;
                         }))))
-                .then(Commands.literal("stat").then(Commands.argument("name", StringArgumentType.word())
+                .then(Commands.literal("stat").then(Commands.argument("name", /*? if >=26.4 {*//*net.minecraft.commands.arguments.StringArgument.word()*//*?} else {*/StringArgumentType.word()/*?}*/)
                         .then(Commands.argument("type", IdentifierArgument.id()).then(Commands.argument("value", IdentifierArgument.id())
-                                .then(Commands.argument("amount", IntegerArgumentType.integer(1)).executes(c -> {
+                                .then(Commands.argument("amount", /*? if >=26.4 {*//*net.minecraft.commands.arguments.IntegerArgument.integer(1)*//*?} else {*/IntegerArgumentType.integer(1)/*?}*/).executes(c -> {
                                     ServerPlayer p = c.getSource().getServer().getPlayerList().getPlayerByName(StringArgumentType.getString(c, "name"));
                                     if (p == null) return 0;
                                     var st = QuestMc.stat(IdentifierArgument.getId(c, "type").toString(), IdentifierArgument.getId(c, "value").toString());
