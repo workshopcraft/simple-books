@@ -51,13 +51,35 @@ public final class Suggest {
 
     public static <S> SuggestionProvider<S> any(Supplier<? extends Iterable<String>> ids) {
         //? if >=26.4 {
-        /*// Wrapped as server-only: NeoForge sends AskServer for it when merging client commands,
-        // and the client then completes it locally from its own command tree.
+        /*// Wrapped in a custom suggestion that serializes as a literal list, not AskServer:
+        // NeoForge rejects plain providers at login, and re-runs AskServer ones on the client command
+        // source, which 26.4 refuses. Literal suggestions run on the client, where the books are known.
         @SuppressWarnings("unchecked")
-        SuggestionProvider<S> wrapped = (SuggestionProvider<S>) net.minecraft.commands.suggestions.SuggestionProviders.serverOnly((server, c, b) -> suggest(ids.get(), b));
+        SuggestionProvider<S> wrapped = (SuggestionProvider<S>) new ClientList(ids).toBrigadier();
         return wrapped;
         *///?} else {
         return (c, b) -> suggest(ids.get(), b);
         //?}
     }
+
+    //? if >=26.4 {
+    /*private record ClientList(Supplier<? extends Iterable<String>> ids) implements net.minecraft.commands.suggestions.SerializableCustomSuggestion {
+        @Override
+        public net.minecraft.commands.suggestions.SerializableCustomSuggestion.Type<?> type() {
+            return net.minecraft.commands.suggestions.SuggestLiteralString.TYPE;
+        }
+
+        @Override
+        public net.minecraft.commands.suggestions.SerializableCustomSuggestion serializable() {
+            List<String> values = new ArrayList<>();
+            ids.get().forEach(values::add);
+            return new net.minecraft.commands.suggestions.SuggestLiteralString(values);
+        }
+
+        @Override
+        public CompletableFuture<Suggestions> generate(com.mojang.brigadier.context.CommandContext<? extends net.minecraft.commands.suggestions.SuggestionContext> context, SuggestionsBuilder builder) {
+            return suggest(ids.get(), builder);
+        }
+    }
+    *///?}
 }
